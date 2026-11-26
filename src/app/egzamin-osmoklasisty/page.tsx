@@ -36,8 +36,8 @@ export const metadata: Metadata = {
 
 const audienceItems = [
   {
-    title: "Widzą, że testy i próbne arkusze wychodzą poniżej oczekiwań",
-    text: "Wychodzi słabiej, niż można sądzić po ocenach w szkole i po tym, ile się uczą.",
+    title: "Próbne egzaminy wychodzą słabiej niż oceny w szkole",
+    text: "Wynik jest niższy niż oceny w szkole i włożony wysiłek.",
   },
   {
     title: "Nie radzą sobie ze stresem na teście",
@@ -64,7 +64,7 @@ const audienceItems = [
 const focusItems = [
   {
     title: "Format CKE i pułapki w zadaniach",
-    text: "Ćwiczymy na zadaniach w formacie egzaminu: czytanie, słuchanie, środki językowe, funkcje językowe i krótką wypowiedź pisemną. Rozkładamy haczyki w poleceniach, limity słów i miejsca, w których uciekają punkty, żeby nie tracić ich przez niedopatrzenie.",
+    text: "Ćwiczymy czytanie, słuchanie, środki i funkcje językowe oraz krótkie formy pisemne w formacie arkusza. Rozkładamy haczyki w poleceniach, limity słów i typowe pułapki, w których uciekają punkty przez zwykłe niedopatrzenie.",
   },
   {
     title: "Plan pod realne braki",
@@ -176,15 +176,7 @@ export default function EgzaminOsmoklasistyPage() {
       <OsmoklasistaJsonLd />
       <SiteHeader />
       <main>
-        <section
-          className="relative overflow-hidden pt-[5.5rem] text-[#2b3a32] sm:pt-32 lg:pt-36"
-          style={{
-            backgroundColor: lavender,
-            backgroundImage:
-              "radial-gradient(#cbb9d8 0.75px, transparent 0.75px)",
-            backgroundSize: "15px 15px",
-          }}
-        >
+        <section className="relative overflow-hidden bg-[#fcf9f2] pt-[5.5rem] text-[#2b3a32] sm:pt-32 lg:pt-36">
           <div className="relative mx-auto max-w-[760px] px-5 pb-14 pt-2 text-center sm:px-6 sm:pb-20 md:pt-4">
             <p className="mb-3 text-sm font-medium text-[#5c4a6e]">
               <Link
@@ -225,10 +217,21 @@ export default function EgzaminOsmoklasistyPage() {
           </div>
         </section>
 
-        <section className="relative overflow-visible bg-[#fcf9f2] px-5 py-16 text-[#2b3a32] sm:px-6 sm:py-[90px]">
-          <SectionWave color={cream} position="top" />
+        <section
+          className="relative overflow-visible px-5 py-16 text-[#2b3a32] sm:px-6 sm:py-[90px]"
+          style={{
+            backgroundColor: lavender,
+            backgroundImage:
+              "radial-gradient(#cbb9d8 0.75px, transparent 0.75px)",
+            backgroundSize: "15px 15px",
+          }}
+        >
+          <SectionWave color={lavender} position="top" />
           <div className="relative mx-auto max-w-[960px]">
             <div className="mb-10 text-center sm:mb-12">
+              <span className="mb-2 block text-[13px] font-semibold uppercase tracking-[2px] text-[#5c4a6e]">
+                Sytuacja ucznia
+              </span>
               <h2 className="mb-5 font-display text-[clamp(1.75rem,4vw,2.25rem)] font-extrabold tracking-tight text-[#1a2621]">
                 Dla kogo są te korepetycje?
               </h2>
@@ -254,6 +257,55 @@ export default function EgzaminOsmoklasistyPage() {
           </div>
         </section>
 
+        <section className="relative overflow-visible bg-[#fcf9f2] px-5 py-16 text-[#2b3a32] sm:px-6 sm:py-[90px]">
+          <SectionWave color={cream} position="top" />
+          <div className="relative mx-auto max-w-[720px]">
+            <div className="mb-8 text-center sm:mb-10">
+              <span className="mb-2 block text-[13px] font-semibold uppercase tracking-[2px] text-[#5c4a6e]">
+                Kto prowadzi zajęcia?
+              </span>
+              <h2 className="font-display text-[clamp(1.75rem,4vw,2.25rem)] font-extrabold tracking-tight text-[#1a2621]">
+                O mnie
+              </h2>
+            </div>
+            <p className="mb-6 text-center text-base leading-[1.75] text-[#4a5c53] sm:text-[17px]">
+              Nazywam się Ania. Od ponad 10 lat uczę angielskiego, w szkole
+              językowej i indywidualnie, także uczniów przed egzaminem. Mam tytuł
+              magistra filologii angielskiej ze specjalnością nauczycielską. Na
+              lekcjach łączę konkret egzaminacyjny z cierpliwym tłumaczeniem.
+            </p>
+            <ul className="flex flex-wrap justify-center gap-3.5">
+              {(
+                [
+                  {
+                    label: "magister filologii angielskiej",
+                    className: "bg-[#e8e1f0] -rotate-[1.5deg]",
+                  },
+                  {
+                    label: "+10 lat doświadczenia w nauczaniu angielskiego",
+                    className: "bg-[#e2ede7] rotate-[1deg]",
+                  },
+                  {
+                    label: "doświadczenie z uczniami z dysleksją i ADHD",
+                    className: "bg-[#f7e6e3] -rotate-[0.8deg]",
+                  },
+                  {
+                    label: "uprawnienia nauczycielskie",
+                    className: "bg-[#f4efe6] rotate-[0.6deg]",
+                  },
+                ] as const
+              ).map((item) => (
+                <li
+                  key={item.label}
+                  className={`inline-block rounded-[25px] border border-black/5 px-[22px] py-2.5 text-sm font-semibold text-[#2b3a32] shadow-[0_4px_10px_rgba(0,0,0,0.05),0_1px_2px_rgba(0,0,0,0.08)] transition-all duration-250 ease-[cubic-bezier(0.175,0.885,0.32,1.275)] hover:translate-y-[-3px] hover:rotate-0 hover:scale-[1.03] hover:shadow-[0_8px_18px_rgba(0,0,0,0.1)] ${item.className}`}
+                >
+                  {item.label}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
         <section
           id="jak-pracujemy"
           className="relative scroll-mt-24 overflow-visible px-5 py-16 text-[#2b3a32] sm:px-6 sm:py-[90px]"
@@ -267,6 +319,9 @@ export default function EgzaminOsmoklasistyPage() {
           <SectionWave color={lavender} position="top" />
           <div className="relative mx-auto max-w-[960px]">
             <div className="mb-10 text-center sm:mb-12">
+              <span className="mb-2 block text-[13px] font-semibold uppercase tracking-[2px] text-[#5c4a6e]">
+                Metoda pracy
+              </span>
               <h2 className="font-display text-[clamp(1.75rem,4vw,2.25rem)] font-extrabold tracking-tight text-[#1a2621]">
                 Jak przygotowuję do egzaminu ósmoklasisty?
               </h2>
@@ -287,24 +342,10 @@ export default function EgzaminOsmoklasistyPage() {
               ))}
             </div>
           </div>
-          <SectionWave color={lavender} position="bottom" />
         </section>
 
-        <section className="relative overflow-visible bg-[#fcf9f2] px-5 pb-2 pt-16 text-[#2b3a32] sm:px-6 sm:pb-4 sm:pt-20">
-          <div className="relative mx-auto max-w-[40rem] text-center">
-            <h2 className="mb-4 font-display text-[clamp(1.5rem,3vw,1.85rem)] font-extrabold tracking-tight text-[#1a2621]">
-              Kto prowadzi zajęcia?
-            </h2>
-            <p className="m-0 text-base leading-[1.75] text-[#4a5c53] sm:text-[17px]">
-              Nazywam się Ania. Od ponad 10 lat uczę angielskiego (m.in. w szkole
-              językowej oraz indywidualnie), w tym uczniów przygotowujących się
-              do egzaminów. Łączę konkret egzaminacyjny z cierpliwym
-              tłumaczeniem.
-            </p>
-          </div>
-        </section>
-
-        <section className="relative overflow-visible bg-[#fcf9f2] px-5 pb-16 pt-10 text-[#2b3a32] sm:px-6 sm:pb-[90px] sm:pt-12">
+        <section className="relative overflow-visible bg-[#fcf9f2] px-5 py-16 text-[#2b3a32] sm:px-6 sm:py-[90px]">
+          <SectionWave color={cream} position="top" />
           <div className="relative mx-auto max-w-[720px] text-center">
             <h2 className="mb-5 font-display text-[clamp(1.75rem,4vw,2.25rem)] font-extrabold tracking-tight text-[#1a2621]">
               Cena i formalności
@@ -314,16 +355,17 @@ export default function EgzaminOsmoklasistyPage() {
                 <strong className="font-semibold text-[#1a2621]">
                   120 zł / 60 minut
                 </strong>
-                : lekcje indywidualne online. W parze:{" "}
+                : lekcje indywidualne online.
+              </p>
+              <p>
+                W parze:{" "}
                 <strong className="font-semibold text-[#1a2621]">
                   80 zł / osoba
                 </strong>
                 , jeśli obie osoby mają podobny poziom.
               </p>
               <p>
-                Umawiamy częstotliwość lekcji pod klasę i termin egzaminu: w
-                siódmej zwykle spokojniej, w ósmej bliżej egzaminu można
-                spotykać się częściej. Szczegóły innych form są też w{" "}
+                Inne formy współpracy dostępne są w{" "}
                 <a
                   href={`${siteConfig.paths.home}#cennik`}
                   className="font-semibold text-[#3b5249] underline decoration-[#3b5249]/25 underline-offset-2 hover:text-[#e07a5f]"
@@ -347,9 +389,14 @@ export default function EgzaminOsmoklasistyPage() {
         >
           <SectionWave color={lavender} position="top" />
           <div className="relative mx-auto max-w-[720px]">
-            <h2 className="mb-8 text-center font-display text-[clamp(1.75rem,4vw,2.25rem)] font-extrabold tracking-tight text-[#1a2621]">
-              Pytania o egzamin ósmoklasisty
-            </h2>
+            <div className="mb-8 text-center">
+              <span className="mb-4 inline-block rounded-[20px] bg-[#f4efe6] px-3.5 py-1.5 text-sm font-medium text-[#3b5249] shadow-[0_2px_5px_rgba(0,0,0,0.05)]">
+                FAQ
+              </span>
+              <h2 className="font-display text-[clamp(1.75rem,4vw,2.25rem)] font-extrabold tracking-tight text-[#1a2621]">
+                Pytania o egzamin ósmoklasisty
+              </h2>
+            </div>
             <div className="space-y-4">
               {faqItems.map((item) => (
                 <div
@@ -366,10 +413,10 @@ export default function EgzaminOsmoklasistyPage() {
               ))}
             </div>
           </div>
-          <SectionWave color={lavender} position="bottom" />
         </section>
 
         <section className="relative overflow-visible bg-[#fcf9f2] px-5 py-16 text-center text-[#2b3a32] sm:px-6 sm:py-[90px]">
+          <SectionWave color={cream} position="top" />
           <div className="relative mx-auto max-w-[560px]">
             <h2 className="mb-4 font-display text-[clamp(1.75rem,4vw,2.25rem)] font-extrabold tracking-tight text-[#1a2621]">
               Porozmawiajmy o egzaminie ósmoklasisty
@@ -403,7 +450,15 @@ export default function EgzaminOsmoklasistyPage() {
         </section>
       </main>
 
-      <footer className="relative overflow-visible bg-[#dcd0e5] px-5 pb-8 pt-16 text-center text-sm text-[#4a5c53] sm:pt-20">
+      <footer
+        className="relative overflow-visible px-5 pb-8 pt-16 text-center text-sm text-[#4a5c53] sm:pt-20"
+        style={{
+          backgroundColor: lavender,
+          backgroundImage:
+            "radial-gradient(#cbb9d8 0.75px, transparent 0.75px)",
+          backgroundSize: "15px 15px",
+        }}
+      >
         <SectionWave color={lavender} position="top" />
         <p className="relative m-0">© 2026 {siteConfig.name}</p>
         <Link
