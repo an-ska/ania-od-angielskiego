@@ -171,7 +171,7 @@ export default function MaturaPodstawowaPage() {
               Online · 120 zł / 60 min indywidualnie · 80 zł / osoba w parze
             </span>
             <h1 className="mb-4 font-display text-[clamp(2rem,6vw,3.25rem)] font-bold leading-[1.08] tracking-tight text-[#263830]">
-              Matura podstawowa z angielskiego online
+              Przygotowanie online do matury podstawowej z angielskiego
             </h1>
             <p className="mx-auto mb-8 max-w-[40rem] text-[1.05rem] leading-[1.65] text-[#4a5c53] md:text-[1.15rem]">
               Korepetycje dla maturzystów, którzy chcą spokojnie przygotować się

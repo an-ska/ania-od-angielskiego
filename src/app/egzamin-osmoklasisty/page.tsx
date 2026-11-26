@@ -34,22 +34,49 @@ export const metadata: Metadata = {
   },
 };
 
+const audienceItems = [
+  {
+    title: "Widzą, że testy i próbne arkusze wychodzą poniżej oczekiwań",
+    text: "Wychodzi słabiej, niż można sądzić po ocenach w szkole i po tym, ile się uczą.",
+  },
+  {
+    title: "Nie radzą sobie ze stresem na teście",
+    text: "Przez nerwy łapią pustkę w głowie, gubią łatwe punkty albo zaczynają bez sensu zmieniać zaznaczone już odpowiedzi.",
+  },
+  {
+    title: "Nie mają regularności albo motywacji do samodzielnej nauki",
+    text: "Bez stałego rytmu trudno usiąść do powtórek, a materiału do nadrobienia jest coraz więcej.",
+  },
+  {
+    title: "Nie wyrabiają się w czasie podczas testów",
+    text: "Zatrzymują się na trudniejszych zadaniach i na końcu nie starcza im czasu, żeby spokojnie dokończyć arkusz.",
+  },
+  {
+    title: "Męczą się z konkretnym typem zadań",
+    text: "Jedno kuleje bardziej niż reszta: słuchanie, zadania otwarte, gramatyka albo krótki e-mail.",
+  },
+  {
+    title: "Zostawiają naukę na ostatnią chwilę",
+    text: "Siadają do powtórki dopiero, gdy egzamin jest tuż-tuż, i próbują nadrobić cały rok w kilka tygodni.",
+  },
+] as const;
+
 const focusItems = [
   {
-    title: "Format CKE, nie „zwykła kartkówka”",
-    text: "Przyzwyczajamy się do arkusza ósmoklasisty: czytanie, słuchanie, środki językowe i funkcje komunikacyjne. Uczymy się, jak czytać polecenia i nie tracić punktów na prostych błędach formalnych.",
+    title: "Format CKE i pułapki w zadaniach",
+    text: "Ćwiczymy na zadaniach w formacie egzaminu: czytanie, słuchanie, środki językowe, funkcje językowe i krótką wypowiedź pisemną. Rozkładamy haczyki w poleceniach, limity słów i miejsca, w których uciekają punkty, żeby nie tracić ich przez niedopatrzenie.",
   },
   {
-    title: "Plan pod 7. albo 8. klasę",
-    text: "Inaczej wygląda start w siódmej, a inaczej ostatni rok przed egzaminem. Ustalamy, ile czasu zostało, i układamy powtórkę tak, żeby uczeń nie uczył się wszystkiego naraz w ostatniej chwili.",
+    title: "Plan pod realne braki",
+    text: "Zamiast powtarzać podręcznik od deski do deski, sprawdzamy, co już jest opanowane, a co jeszcze wymaga pracy. Tempo dopasowujemy do tego, ile zostało: spokojniej, gdy czasu jest więcej, szybciej, gdy egzamin jest bliżej.",
   },
   {
-    title: "Czas, pewność, mniej stresu",
-    text: "Ćwiczymy tempo pracy na arkuszu i to, od czego zacząć, gdy zadanie sprawia trudność. Dzięki temu w dniu egzaminu uczeń wie, jak przejść przez test spokojniej.",
+    title: "Strategie i wyczucie czasu na teście",
+    text: "Uczymy się, jak ugryźć arkusz: od czego zacząć, które zadania dają najpewniejsze punkty i jak nie utknąć w jednym miejscu.",
   },
   {
     title: "Kontakt z uczniem i rodzicami",
-    text: "Po lekcji wiadomo, nad czym pracowaliśmy i co warto powtórzyć w domu. Rodzice też dostają krótką, konkretną informację, jak idzie przygotowanie.",
+    text: "Po lekcji wiadomo, nad czym pracowaliśmy i co warto powtórzyć w domu. Rodzice dostają krótką informację, jak idzie przygotowanie.",
   },
 ] as const;
 
@@ -59,12 +86,16 @@ const faqItems = [
     a: "Tak, wtedy jest więcej czasu na spokojną powtórkę i oswajanie arkusza. W ósmej też da się dobrze przygotować, tylko zwykle trzeba iść szybszym tempem. Na pierwszej lekcji ustalamy realistyczny plan pod Wasz termin.",
   },
   {
-    q: "Czy lekcje są tylko 1:1?",
-    a: "Nie. Można indywidualnie (120 zł / 60 min) albo w parze (80 zł / osoba), np. rodzeństwo lub znajomi na podobnym poziomie. Spotykamy się online przez wideo.",
+    q: "Czy można zapisać dwoje uczniów na jedną lekcję?",
+    a: "Tak, jeśli oboje są na podobnym poziomie i przygotowują się do egzaminu. Najczęściej są to znajomi z klasy. W parze lekcja kosztuje 80 zł za osobę.",
   },
   {
     q: "Czy pracujecie na prawdziwych arkuszach?",
     a: "Tak. Korzystamy z zadań w formacie egzaminu ósmoklasisty i materiałów zbliżonych do CKE, żeby uczeń wiedział, czego się spodziewać, zanim usiądzie na prawdziwym teście.",
+  },
+  {
+    q: "Co jeśli uczeń ma duże braki z wcześniejszych lat?",
+    a: "Nie cofamy się do podręcznika z 4. klasy. Sprawdzamy, co realnie blokuje punkty i od czego najrozsądniej zacząć, żeby nie tracić czasu na rzeczy drugorzędne.",
   },
 ] as const;
 
@@ -171,12 +202,11 @@ export default function EgzaminOsmoklasistyPage() {
               Online · 120 zł / 60 min indywidualnie · 80 zł / osoba w parze
             </span>
             <h1 className="mb-4 font-display text-[clamp(2rem,6vw,3.25rem)] font-bold leading-[1.08] tracking-tight text-[#263830]">
-              Angielski na egzamin ósmoklasisty online
+              Przygotowanie online do egzaminu ósmoklasisty z angielskiego
             </h1>
             <p className="mx-auto mb-8 max-w-[40rem] text-[1.05rem] leading-[1.65] text-[#4a5c53] md:text-[1.15rem]">
-              Korepetycje pod egzamin ósmoklasisty z angielskiego: powtarzamy
-              to, co było w szkole, ćwiczymy arkusze i uczymy się pisać test
-              bez pośpiechu i chaosu.
+              Konkretny plan pod arkusz CKE dla uczniów 7. i 8. klasy:
+              rozkładamy typy zadań, ćwiczymy tempo i oswajamy format egzaminu.
             </p>
             <div className="flex flex-wrap items-center justify-center gap-3">
               <a
@@ -197,31 +227,29 @@ export default function EgzaminOsmoklasistyPage() {
 
         <section className="relative overflow-visible bg-[#fcf9f2] px-5 py-16 text-[#2b3a32] sm:px-6 sm:py-[90px]">
           <SectionWave color={cream} position="top" />
-          <div className="relative mx-auto max-w-[720px] text-center">
-            <h2 className="mb-5 font-display text-[clamp(1.75rem,4vw,2.25rem)] font-extrabold tracking-tight text-[#1a2621]">
-              Dla kogo są te korepetycje?
-            </h2>
-            <div className="space-y-4 text-base leading-[1.75] text-[#4a5c53] sm:text-[17px]">
-              <p>
-                Dla{" "}
-                <strong className="font-semibold text-[#1a2621]">
-                  siódmo- i ósmoklasistów
-                </strong>
-                , którzy przygotowują się do egzaminu ósmoklasisty z angielskiego:
-                chcą powtórzyć materiał pod arkusz, ćwiczyć typowe zadania i
-                wejść na egzamin ze spokojem.
+          <div className="relative mx-auto max-w-[960px]">
+            <div className="mb-10 text-center sm:mb-12">
+              <h2 className="mb-5 font-display text-[clamp(1.75rem,4vw,2.25rem)] font-extrabold tracking-tight text-[#1a2621]">
+                Dla kogo są te korepetycje?
+              </h2>
+              <p className="mx-auto max-w-[40rem] text-base leading-[1.75] text-[#4a5c53] sm:text-[17px]">
+                Dla uczniów 7. i 8. klasy, szczególnie tych, którzy:
               </p>
-              <p>
-                Korepetycje sprawdzą się też, gdy uczeń radzi sobie na lekcjach, ale
-                przy oficjalnym teście gubi się w czasie, poleceniach albo
-                typach zadań. Pracujemy konkretnie pod format ósmoklasisty, nie
-                pod ogólny angielski „na zapas”.
-              </p>
-              <p>
-                Lekcje są w całości online: indywidualnie albo w parze. Jestem
-                magistrem filologii angielskiej, mam doświadczenie ze szkołą
-                językową i ponad 10 lat nauczania, także z młodszymi uczniami.
-              </p>
+            </div>
+            <div className="grid gap-5 sm:grid-cols-2">
+              {audienceItems.map((item) => (
+                <article
+                  key={item.title}
+                  className="rounded-[20px] border border-black/[0.03] bg-white px-6 py-7 shadow-[0_10px_30px_rgba(43,58,50,0.05)]"
+                >
+                  <h3 className="mb-3 font-display text-xl font-bold text-[#1a2621]">
+                    {item.title}
+                  </h3>
+                  <p className="m-0 text-[15px] leading-[1.65] text-[#4a5c53]">
+                    {item.text}
+                  </p>
+                </article>
+              ))}
             </div>
           </div>
         </section>
@@ -239,11 +267,8 @@ export default function EgzaminOsmoklasistyPage() {
           <SectionWave color={lavender} position="top" />
           <div className="relative mx-auto max-w-[960px]">
             <div className="mb-10 text-center sm:mb-12">
-              <span className="mb-2 block text-[13px] font-semibold uppercase tracking-[2px] text-[#5c4a6e]">
-                Proces
-              </span>
               <h2 className="font-display text-[clamp(1.75rem,4vw,2.25rem)] font-extrabold tracking-tight text-[#1a2621]">
-                Jak przygotowujemy się do ósmoklasisty
+                Jak przygotowuję do egzaminu ósmoklasisty?
               </h2>
             </div>
             <div className="grid gap-5 sm:grid-cols-2">
@@ -265,7 +290,21 @@ export default function EgzaminOsmoklasistyPage() {
           <SectionWave color={lavender} position="bottom" />
         </section>
 
-        <section className="relative overflow-visible bg-[#fcf9f2] px-5 py-16 text-[#2b3a32] sm:px-6 sm:py-[90px]">
+        <section className="relative overflow-visible bg-[#fcf9f2] px-5 pb-2 pt-16 text-[#2b3a32] sm:px-6 sm:pb-4 sm:pt-20">
+          <div className="relative mx-auto max-w-[40rem] text-center">
+            <h2 className="mb-4 font-display text-[clamp(1.5rem,3vw,1.85rem)] font-extrabold tracking-tight text-[#1a2621]">
+              Kto prowadzi zajęcia?
+            </h2>
+            <p className="m-0 text-base leading-[1.75] text-[#4a5c53] sm:text-[17px]">
+              Nazywam się Ania. Od ponad 10 lat uczę angielskiego (m.in. w szkole
+              językowej oraz indywidualnie), w tym uczniów przygotowujących się
+              do egzaminów. Łączę konkret egzaminacyjny z cierpliwym
+              tłumaczeniem.
+            </p>
+          </div>
+        </section>
+
+        <section className="relative overflow-visible bg-[#fcf9f2] px-5 pb-16 pt-10 text-[#2b3a32] sm:px-6 sm:pb-[90px] sm:pt-12">
           <div className="relative mx-auto max-w-[720px] text-center">
             <h2 className="mb-5 font-display text-[clamp(1.75rem,4vw,2.25rem)] font-extrabold tracking-tight text-[#1a2621]">
               Cena i formalności
@@ -336,8 +375,8 @@ export default function EgzaminOsmoklasistyPage() {
               Porozmawiajmy o egzaminie ósmoklasisty
             </h2>
             <p className="mb-8 text-base leading-relaxed text-[#4a5c53] sm:text-[17px]">
-              Napisz, czy uczeń jest w 7., czy w 8. klasie i kiedy egzamin.
-              Dopasujemy pierwsze spotkanie pod Wasz etap.
+              Napisz, w której klasie jest uczeń. Na tej podstawie umówimy
+              pierwsze spotkanie.
             </p>
             <a
               href={`${siteConfig.paths.home}#kontakt`}
