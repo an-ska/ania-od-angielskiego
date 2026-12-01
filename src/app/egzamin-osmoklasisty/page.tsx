@@ -36,8 +36,8 @@ export const metadata: Metadata = {
 
 const audienceItems = [
   {
-    title: "Próbne egzaminy wychodzą słabiej niż oceny w szkole",
-    text: "Wynik jest niższy niż oceny w szkole i włożony wysiłek.",
+    title: "Na próbnych wypadają słabiej niż wskazywałyby oceny",
+    text: "Wynik jest niższy niż stopnie w szkole i włożony wysiłek.",
   },
   {
     title: "Nie radzą sobie ze stresem na teście",
@@ -269,10 +269,11 @@ export default function EgzaminOsmoklasistyPage() {
               </h2>
             </div>
             <p className="mb-6 text-center text-base leading-[1.75] text-[#4a5c53] sm:text-[17px]">
-              Nazywam się Ania. Od ponad 10 lat uczę angielskiego, w szkole
-              językowej i indywidualnie, także uczniów przed egzaminem. Mam tytuł
-              magistra filologii angielskiej ze specjalnością nauczycielską. Na
-              lekcjach łączę konkret egzaminacyjny z cierpliwym tłumaczeniem.
+              Nazywam się Ania. Od ponad 10 lat uczę angielskiego zarówno w szkole
+              językowej, jak i indywidualnie. Przygotowuję uczniów do egzaminów.
+              Mam tytuł magistra filologii angielskiej oraz przygotowanie
+              pedagogiczne. Na lekcjach łączę konkret egzaminacyjny z cierpliwym
+              tłumaczeniem.
             </p>
             <ul className="flex flex-wrap justify-center gap-3.5">
               {(

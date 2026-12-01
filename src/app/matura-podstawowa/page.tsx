@@ -34,37 +34,64 @@ export const metadata: Metadata = {
   },
 };
 
+const audienceItems = [
+  {
+    title: "Tracisz punkty na wypowiedzi pisemnej",
+    text: "Pomijasz rozwinięcie któregoś punktu, schodzisz z tematu albo powtarzasz te same proste zdania. Piszesz za mało i za krótko albo znacznie przekraczasz liczbę wymaganych słów.",
+  },
+  {
+    title: "Nie wyrabiasz się z czasem podczas egzaminu",
+    text: "Grzęźniesz na wcześniejszych zadaniach, przez co na wypowiedź pisemną i spokojne sprawdzenie odpowiedzi zostaje Ci za mało czasu.",
+  },
+  {
+    title: "W środkach językowych strzelasz „na wyczucie”",
+    text: "Rozumiesz ogólny sens zdania, ale nie sprawdzasz czasu, osoby ani konstrukcji wokół luki.",
+  },
+  {
+    title: "W słuchaniu i czytaniu łapiesz się na znajome słowo",
+    text: "Kierujesz się pojedynczym słowem z nagrania lub tekstu, zamiast skupić się na sensie całego zdania i złapać szerszy kontekst.",
+  },
+  {
+    title: "Nie masz strategii i nie znasz wymagań",
+    text: "Wiesz, że sama wiedza „z grubsza” na maturze nie wystarcza. Chcesz znać wymagania i wiedzieć, za co są punkty.",
+  },
+  {
+    title: "Stresujesz się egzaminem i potrzebujesz regularnego rytmu",
+    text: "Chcesz przećwiczyć arkusze w spokojnym tempie, mieć stałe spotkania i nie odkładać powtórek na ostatnią chwilę.",
+  },
+] as const;
+
 const focusItems = [
   {
-    title: "Arkusze i format egzaminu",
-    text: "Ćwiczymy na zadaniach zbliżonych do matury podstawowej, żeby forma nie była zaskoczeniem w dniu egzaminu. Rozkładamy typy zadań i uczymy się, jak czytać polecenia bez paniki.",
+    title: "Praca na arkuszach CKE i konkret pod wymagania",
+    text: "Ćwiczymy wszystkie części matury pisemnej: słuchanie, czytanie, środki językowe i wypowiedź pisemną. Rozbieramy zadania na czynniki pierwsze. Sprawdzamy, jak nie łapać się na pułapki w tekstach i nagraniach, jak analizować luki gramatyczne oraz co dokładnie musi się znaleźć w wypowiedzi, żeby nie tracić punktów za treść i formę. Włączamy też zadania pod maturę ustną – ćwiczymy reagowanie, opis ilustracji i rozmowę.",
   },
   {
-    title: "Słabe punkty zamiast „całego podręcznika”",
-    text: "Na początku sprawdzamy, co już działa, a nad czym trzeba jeszcze popracować. Potem układamy plan wokół braków: gramatyka, słownictwo, rozumienie tekstu albo pisanie, bez marnowania czasu na to, co jest opanowane.",
+    title: "Plan ułożony pod braki, nie pod cały podręcznik",
+    text: "Na starcie sprawdzamy, z czym radzisz sobie dobrze, a które zadania realnie obniżają wynik. Zamiast przerabiać wszystko po równo, skupiamy się na słabszych obszarach i dopasowujemy tempo do tego, ile czasu zostało do egzaminu.",
   },
   {
-    title: "Strategie na czas i stres",
-    text: "Matura podstawowa to też zarządzanie czasem i spokojem. Ćwiczymy kolejność zadań, oznaczanie pewnych odpowiedzi i to, jak wracać do trudniejszych punktów bez gubienia punktów łatwych.",
+    title: "Strategia na arkusz i zarządzanie czasem",
+    text: "Uczymy się, jak mądrze rozłożyć siły w trakcie egzaminu: w jakiej kolejności podchodzić do zadań, jak nie utknąć na jednym trudnym pytaniu, jak pilnować limitu słów w wypowiedzi i zostawić sobie czas na spokojne sprawdzenie odpowiedzi.",
   },
   {
-    title: "Jasna informacja zwrotna",
-    text: "Po zajęciach wiesz, nad czym pracujemy i co warto poprawić przed kolejną lekcją. Jestem w stałym kontakcie zarówno z uczniem, jak i z rodzicami, żeby wszyscy wiedzieli, jak idzie nauka.",
+    title: "Stały rytm i jasny feedback po lekcji",
+    text: "Regularne spotkania porządkują powtórki i zdejmują presję odkładania nauki na ostatnią chwilę. Po zajęciach wiesz, nad czym pracowaliśmy, jakie błędy się powtarzają i co warto przećwiczyć przed kolejnym spotkaniem.",
   },
 ] as const;
 
 const faqItems = [
   {
     q: "Ile przed maturą warto zacząć?",
-    a: "Idealnie od początku roku szkolnego, a jeszcze spokojniej, gdy zaczniemy rok wcześniej. Kilka miesięcy regularnej pracy daje czas na utrwalenie. Da się też zrobić intensywny finisz, jeśli zostaje mniej czasu. Wtedy skupiamy się na arkuszach i najsłabszych obszarach.",
+    a: "Idealnie od początku roku szkolnego, a jeszcze spokojniej, gdy zaczniemy rok wcześniej. Kilka miesięcy regularnej pracy daje czas na utrwalenie. Jeśli do egzaminu zostało mało czasu, po prostu spotykamy się częściej, dokładamy więcej zadań do przećwiczenia w domu i skupiamy się na najważniejszych brakach.",
   },
   {
-    q: "Jak wygląda lekcja online?",
-    a: "Spotykamy się 1:1 przez wideo, 60 minut. Pracujemy na interaktywnych materiałach i arkuszach. Wystarczy komputer z internetem i spokojne miejsce.",
+    q: "Jak działają zajęcia w parze?",
+    a: "Pracujemy w duecie, jeśli obie osoby zdają poziom podstawowy i mają zbliżony punkt wyjścia. Najlepiej, gdy zapisujecie się razem (np. znajomi z klasy), żeby tempo i materiał pasowały obu stronom.",
   },
   {
-    q: "Ile kosztuje przygotowanie do matury?",
-    a: "Lekcja indywidualna to 120 zł za 60 minut. Lekcje w parze (np. rodzeństwo lub znajomi na tym samym poziomie) to 80 zł za osobę.",
+    q: "Co jeśli mam duże zaległości z liceum albo technikum?",
+    a: "Zaczynamy od sprawdzenia, gdzie najczęściej uciekają punkty, i najpierw nadrabiamy to, bez czego egzamin nie pójdzie.",
   },
 ] as const;
 
@@ -145,15 +172,7 @@ export default function MaturaPodstawowaPage() {
       <MaturaJsonLd />
       <SiteHeader />
       <main>
-        <section
-          className="relative overflow-hidden pt-[5.5rem] text-[#2b3a32] sm:pt-32 lg:pt-36"
-          style={{
-            backgroundColor: lavender,
-            backgroundImage:
-              "radial-gradient(#cbb9d8 0.75px, transparent 0.75px)",
-            backgroundSize: "15px 15px",
-          }}
-        >
+        <section className="relative overflow-hidden bg-[#fcf9f2] pt-[5.5rem] text-[#2b3a32] sm:pt-32 lg:pt-36">
           <div className="relative mx-auto max-w-[760px] px-5 pb-14 pt-2 text-center sm:px-6 sm:pb-20 md:pt-4">
             <p className="mb-3 text-sm font-medium text-[#5c4a6e]">
               <Link
@@ -195,34 +214,93 @@ export default function MaturaPodstawowaPage() {
           </div>
         </section>
 
-        <section className="relative overflow-visible bg-[#fcf9f2] px-5 py-16 text-[#2b3a32] sm:px-6 sm:py-[90px]">
-          <SectionWave color={cream} position="top" />
-          <div className="relative mx-auto max-w-[720px] text-center">
-            <h2 className="mb-5 font-display text-[clamp(1.75rem,4vw,2.25rem)] font-extrabold tracking-tight text-[#1a2621]">
-              Dla kogo są te korepetycje?
-            </h2>
-            <div className="space-y-4 text-base leading-[1.75] text-[#4a5c53] sm:text-[17px]">
-              <p>
-                Dla osób zdających{" "}
-                <strong className="font-semibold text-[#1a2621]">
-                  maturę podstawową z angielskiego
-                </strong>
-                : uczniów liceum i technikum, którzy chcą uporządkować materiał,
-                czuć się pewniej przy pracy z arkuszem egzaminacyjnym albo po
-                prostu przestać uczyć się w chaosie przed terminem.
-              </p>
-              <p>
-                Pasuje też, jeśli „ogarniasz podstawy”, ale przy egzaminie brakuje
-                tempa, strategii albo spokojnego powtórzenia. Skupiamy się na
-                poziomie podstawowym, żeby każda lekcja była konkretna i pod ten
-                egzamin.
-              </p>
-              <p>
-                Zajęcia są w całości online, 1:1. Prowadzę je jako magister
-                filologii angielskiej z doświadczeniem w szkole językowej i
-                ponad 10 latami nauczania.
+        <section
+          className="relative overflow-visible px-5 py-16 text-[#2b3a32] sm:px-6 sm:py-[90px]"
+          style={{
+            backgroundColor: lavender,
+            backgroundImage:
+              "radial-gradient(#cbb9d8 0.75px, transparent 0.75px)",
+            backgroundSize: "15px 15px",
+          }}
+        >
+          <SectionWave color={lavender} position="top" />
+          <div className="relative mx-auto max-w-[960px]">
+            <div className="mb-10 text-center sm:mb-12">
+              <span className="mb-2 block text-[13px] font-semibold uppercase tracking-[2px] text-[#5c4a6e]">
+                Twoja sytuacja
+              </span>
+              <h2 className="mb-5 font-display text-[clamp(1.75rem,4vw,2.25rem)] font-extrabold tracking-tight text-[#1a2621]">
+                Dla kogo są te zajęcia?
+              </h2>
+              <p className="mx-auto max-w-[40rem] text-base leading-[1.75] text-[#4a5c53] sm:text-[17px]">
+                Te lekcje sprawdzą się u Ciebie szczególnie wtedy, gdy:
               </p>
             </div>
+            <div className="grid gap-5 sm:grid-cols-2">
+              {audienceItems.map((item) => (
+                <article
+                  key={item.title}
+                  className="rounded-[20px] border border-black/[0.03] bg-white px-6 py-7 shadow-[0_10px_30px_rgba(43,58,50,0.05)]"
+                >
+                  <h3 className="mb-3 font-display text-xl font-bold text-[#1a2621]">
+                    {item.title}
+                  </h3>
+                  <p className="m-0 text-[15px] leading-[1.65] text-[#4a5c53]">
+                    {item.text}
+                  </p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="relative overflow-visible bg-[#fcf9f2] px-5 py-16 text-[#2b3a32] sm:px-6 sm:py-[90px]">
+          <SectionWave color={cream} position="top" />
+          <div className="relative mx-auto max-w-[720px]">
+            <div className="mb-8 text-center sm:mb-10">
+              <span className="mb-2 block text-[13px] font-semibold uppercase tracking-[2px] text-[#5c4a6e]">
+                Kto prowadzi zajęcia?
+              </span>
+              <h2 className="font-display text-[clamp(1.75rem,4vw,2.25rem)] font-extrabold tracking-tight text-[#1a2621]">
+                O mnie
+              </h2>
+            </div>
+            <p className="mb-6 text-center text-base leading-[1.75] text-[#4a5c53] sm:text-[17px]">
+              Mam na imię Ania. Od ponad 10 lat uczę angielskiego zarówno w szkole
+              językowej, jak i indywidualnie. Pracuję z uczniami przed egzaminami.
+              Ukończyłam studia magisterskie z filologii angielskiej i posiadam
+              przygotowanie pedagogiczne. Na lekcjach łączę konkret pod maturę z cierpliwym
+              tłumaczeniem.
+            </p>
+            <ul className="flex flex-wrap justify-center gap-3.5">
+              {(
+                [
+                  {
+                    label: "magister filologii angielskiej",
+                    className: "bg-[#e8e1f0] -rotate-[1.5deg]",
+                  },
+                  {
+                    label: "+10 lat doświadczenia w nauczaniu angielskiego",
+                    className: "bg-[#e2ede7] rotate-[1deg]",
+                  },
+                  {
+                    label: "doświadczenie z uczniami z dysleksją i ADHD",
+                    className: "bg-[#f7e6e3] -rotate-[0.8deg]",
+                  },
+                  {
+                    label: "uprawnienia nauczycielskie",
+                    className: "bg-[#f4efe6] rotate-[0.6deg]",
+                  },
+                ] as const
+              ).map((item) => (
+                <li
+                  key={item.label}
+                  className={`inline-block rounded-[25px] border border-black/5 px-[22px] py-2.5 text-sm font-semibold text-[#2b3a32] shadow-[0_4px_10px_rgba(0,0,0,0.05),0_1px_2px_rgba(0,0,0,0.08)] transition-all duration-250 ease-[cubic-bezier(0.175,0.885,0.32,1.275)] hover:translate-y-[-3px] hover:rotate-0 hover:scale-[1.03] hover:shadow-[0_8px_18px_rgba(0,0,0,0.1)] ${item.className}`}
+                >
+                  {item.label}
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 
@@ -240,10 +318,10 @@ export default function MaturaPodstawowaPage() {
           <div className="relative mx-auto max-w-[960px]">
             <div className="mb-10 text-center sm:mb-12">
               <span className="mb-2 block text-[13px] font-semibold uppercase tracking-[2px] text-[#5c4a6e]">
-                Proces
+                Metoda pracy
               </span>
               <h2 className="font-display text-[clamp(1.75rem,4vw,2.25rem)] font-extrabold tracking-tight text-[#1a2621]">
-                Jak przygotowujemy się do matury podstawowej
+                Jak przygotowuję do matury podstawowej
               </h2>
             </div>
             <div className="grid gap-5 sm:grid-cols-2">
@@ -275,16 +353,17 @@ export default function MaturaPodstawowaPage() {
                 <strong className="font-semibold text-[#1a2621]">
                   120 zł / 60 minut
                 </strong>
-                : lekcje indywidualne online. W parze:{" "}
+                : lekcje indywidualne online.
+              </p>
+              <p>
+                W parze:{" "}
                 <strong className="font-semibold text-[#1a2621]">
                   80 zł / osoba
                 </strong>
                 , jeśli obie osoby są na podobnym poziomie.
               </p>
               <p>
-                Bez pakietów „na siłę”: umawiamy rytm pod Ciebie (np. raz w
-                tygodniu albo częściej bliżej terminu). Szczegóły innych form są
-                też w{" "}
+                Inne formy współpracy dostępne są w{" "}
                 <a
                   href={`${siteConfig.paths.home}#cennik`}
                   className="font-semibold text-[#3b5249] underline decoration-[#3b5249]/25 underline-offset-2 hover:text-[#e07a5f]"
