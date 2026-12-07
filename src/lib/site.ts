@@ -15,7 +15,7 @@ export const siteConfig = {
    * Bump when substantive page content changes. Used as sitemap lastmod
    * instead of the build timestamp.
    */
-  contentUpdatedAt: "2026-11-09",
+  contentUpdatedAt: "2026-12-07",
   paths: {
     home: "/",
     egzaminOsmoklasisty: "/egzamin-osmoklasisty",
