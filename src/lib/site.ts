@@ -45,9 +45,9 @@ export const siteConfig = {
       ready: true,
     },
     facebook: {
-      href: "https://www.facebook.com/",
+      href: "https://www.facebook.com/aniaodangielskiego/",
       label: "@aniaodangielskiego",
-      ready: false,
+      ready: true,
     },
     ekorepetycje: {
       href: "https://www.e-korepetycje.net/mpania/jezyk-angielski",
