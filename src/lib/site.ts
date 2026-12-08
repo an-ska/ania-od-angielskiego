@@ -49,6 +49,11 @@ export const siteConfig = {
       label: "@aniaodangielskiego",
       ready: true,
     },
+    instagram: {
+      href: "https://www.instagram.com/ania_od_angielskiego/",
+      label: "@ania_od_angielskiego",
+      ready: true,
+    },
     ekorepetycje: {
       href: "https://www.e-korepetycje.net/mpania/jezyk-angielski",
       label: "Profil na e-korepetycje.net",

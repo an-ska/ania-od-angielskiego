@@ -8,6 +8,9 @@ export function JsonLd() {
   if (siteConfig.contact.facebook.ready) {
     sameAs.push(siteConfig.contact.facebook.href);
   }
+  if (siteConfig.contact.instagram.ready) {
+    sameAs.push(siteConfig.contact.instagram.href);
+  }
   if (siteConfig.contact.ekorepetycje.ready) {
     sameAs.push(siteConfig.contact.ekorepetycje.href);
   }
